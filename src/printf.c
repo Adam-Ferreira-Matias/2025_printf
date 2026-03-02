@@ -14,7 +14,7 @@ const struct print_table_row PRINT_TABLE[] = {
     {'c', character},
     {'s', str},
     {'d', number},
-    {'p', pointer},
+    //{'p', pointer},
 };
 
 const unsigned int PRINT_TABLE_LEN =

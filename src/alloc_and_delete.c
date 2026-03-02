@@ -10,7 +10,7 @@
 #include <stdlib.h>
 #include "printf.h"
 
-struct dprintf *create_dpf(int fd, const char *pattern, ...)
+struct dprintf *create_dpf(int fd, const char *pattern)
 {
     struct dprintf *dpf;
 

@@ -30,7 +30,7 @@ int str(struct dprintf *dpf);
 int number(struct dprintf *dpf);
 unsigned int stu_strlen(char *str);
 int print_base10(int nb, int fd);
-struct dprintf *create_dpf(int fd, const char *pattern, ...);
+struct dprintf *create_dpf(int fd, const char *pattern);
 void delete_dpf(struct dprintf *dpf);
 unsigned int stu_strlen(char *str);
 int dprint_base_str(int nb, int fd, char *base);
