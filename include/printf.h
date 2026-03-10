@@ -24,15 +24,21 @@ struct print_table_row {
     int (*selected_type)(struct dprintf *);
 };
 
+int stu_dprintf(int fd, const char *pattern, ...);
 void select_type(struct dprintf *dpf, int *i);
 int character(struct dprintf *dpf);
 int str(struct dprintf *dpf);
 int number(struct dprintf *dpf);
-unsigned int stu_strlen(char *str);
-int print_base10(int nb, int fd);
+int pnum(struct dprintf *dpf);
+int pointer(struct dprintf *dpf);
+int hexadecimal(struct dprintf *dpf);
+int binary(struct dprintf *dpf);
+int octal(struct dprintf *dpf);
+int percentage(struct dprintf *dpf);
+int stu_strlen(const char *str);
 struct dprintf *create_dpf(int fd, const char *pattern);
 void delete_dpf(struct dprintf *dpf);
-unsigned int stu_strlen(char *str);
-int dprint_base_str(int nb, int fd, char *base);
+int dprint_base_str(long nb, int fd, char *base);
+unsigned int stu_strlen_token(const char *str, char token);
 
 #endif

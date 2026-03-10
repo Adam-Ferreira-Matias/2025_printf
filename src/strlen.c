@@ -7,7 +7,7 @@
  */
 
 
-unsigned int stu_strlen(char *str)
+int stu_strlen(const char *str)
 {
     unsigned int i;
 

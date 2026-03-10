@@ -8,21 +8,24 @@
 
 #include <unistd.h>
 
-static int nb_len(int nb, int size_base);
-static int get_digit(int nb, int size_nb, int size_base);
+static long nb_len(long nb, int size_base);
+static long get_digit(long nb, int size_nb, int size_base);
 unsigned int stu_strlen(char *str);
 
-int dprint_base_str(int nb, int fd, char *base)
+int dprint_base_str(long nb, int fd, char *base)
 {
     int size_nb;
     int nb_write;
     char tmp;
     int size_base;
+    int size_sign;
 
+    size_sign = 0;
     size_base = stu_strlen(base);
     if (nb < 0) {
         write(fd, "-", 1);
         nb *= -1;
+        size_sign = 1;
     }
     size_nb = nb_len(nb, size_base) - 1;
     while (size_nb >= 0) {
@@ -31,10 +34,10 @@ int dprint_base_str(int nb, int fd, char *base)
         write(fd, &tmp, 1);
         size_nb -= 1;
     }
-    return nb_len(nb, size_base);
+    return nb_len(nb, size_base) + size_sign;
 }
 
-static int nb_len(int nb, int size_base)
+static long nb_len(long nb, int size_base)
 {
     int i;
 
@@ -52,10 +55,10 @@ static int nb_len(int nb, int size_base)
     return i;
 }
 
-static int get_digit(int nb, int size_nb, int size_base)
+static long get_digit(long nb, int size_nb, int size_base)
 {
     int i;
-    int modulo;
+    unsigned long modulo;
 
     i = 0;
     modulo = 1;
